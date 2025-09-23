@@ -63,6 +63,23 @@ public class CodeApp {
         return content;
     }
 
+    public record FitnessReport(String title, List<String> suggestings) { }//用到Java21的新特性
+    /**
+     * 总结报告功能（使用结构化输出）
+     */
+    public FitnessReport doChatWithReport(String message, String chatId) {
+        FitnessReport fitnessReport = chatClient.prompt()
+                .system(SYSTEM_PROMPT + "每次对话后都要生成健身结果，标题为{用户名}的健身报告，内容为建议列表")
+                .user(message)
+                .advisors(
+                        spec -> spec.param(ChatMemory.CONVERSATION_ID, chatId)//会话记忆
+                )
+                .call()
+                .entity(FitnessReport.class);
+        log.info("fitnessReport: {}", fitnessReport);
+        return fitnessReport;
+    }
+
 
 }
 
