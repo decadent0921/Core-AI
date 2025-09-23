@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://rm-cn-9ky4fuujv00031qo.rwlb.rds.aliyuncs.com:5432/core_ai
+    username: my_user
+    password: Crc123456
+  ai:
+    dashscope:
+      api-key: sk-c9e1bfdf0ef44f3ca076077c2f2e0304
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        dimensions: 1536
+        distance-type: COSINE_DISTANCE
+        max-document-batch-size: 10000 # Optional: Maximum number of documents per batch

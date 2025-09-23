@@ -5,10 +5,10 @@ import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
 
 // 取消注释即可在 SpringBoot 项目启动时执行
-@Component
+// 取消注释后，项目启动时会执行
+//@Component
 public class SpringAiAiInvoke implements CommandLineRunner {
 
     @Resource
@@ -16,9 +16,9 @@ public class SpringAiAiInvoke implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        AssistantMessage output = dashscopeChatModel.call(new Prompt("你好，我是crc"))
+        AssistantMessage assistantMessage = dashscopeChatModel.call(new Prompt("你好，我是小常"))
                 .getResult()
                 .getOutput();
-        System.out.println(output.getText());
+        System.out.println(assistantMessage.getText());
     }
 }
