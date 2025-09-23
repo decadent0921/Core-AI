@@ -1,13 +1,14 @@
 package com.crc.coreai.rag;
 
 import jakarta.annotation.Resource;
+import org.springframework.ai.document.Document;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.vectorstore.SimpleVectorStore;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.io.IOException;
+import java.util.List;
 
 /**
  * 向量存储配置类
@@ -19,12 +20,19 @@ public class AppVectorStoreConfig {
     @Resource
     private AppDocumentLoader appDocumentLoader;
 
-    //将RAG需要的VectorStore注册为Bean，因为该类属于第三方库，所以通过配置类来注册
+
+
     @Bean
-    VectorStore appVectorStore(EmbeddingModel dashscopeEmbeddingModel) throws IOException {
-        SimpleVectorStore simpleVectorStore = SimpleVectorStore.builder(dashscopeEmbeddingModel).build();
-        simpleVectorStore.add(appDocumentLoader.loadMarkdowns());
+    VectorStore appVectorStore(EmbeddingModel dashscopeEmbeddingModel) {
+
+        SimpleVectorStore simpleVectorStore = SimpleVectorStore.builder(dashscopeEmbeddingModel)
+                .build();
+
+        // 加载文档
+        List<Document> documents = appDocumentLoader.loadMarkdowns();
+        simpleVectorStore.add(documents);
         return simpleVectorStore;
     }
 
 }
+

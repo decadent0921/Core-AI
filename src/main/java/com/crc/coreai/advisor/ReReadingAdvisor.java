@@ -41,9 +41,7 @@ public class ReReadingAdvisor implements CallAdvisor, StreamAdvisor {
 
     @Override
     public Flux<ChatClientResponse> adviseStream(ChatClientRequest chatClientRequest, StreamAdvisorChain chain) {
-
         return chain.nextStream(this.before(chatClientRequest));
-
     }
 
     @Override

@@ -1,12 +1,6 @@
 spring:
   application:
-    name: core-ai
-  ai:
-    dashscope:
-      #api-key: xxx
-      chat:
-        options:
-          model: qwen-plus
+    name: coreai
   profiles:
     active: local
 
